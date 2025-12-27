@@ -1,0 +1,30 @@
+services:
+  worker:
+    build:
+      context: ${WORKER_DIR_ABS}
+      target: worker
+      args:
+        WORKER_IMAGE_NAME: ${XO_PROJECT_NAME}-php
+    depends_on:
+      php:
+        condition: service_healthy
+        restart: true
+    volumes:
+      - ${XO_CONFIG_DIR}/worker/messenger.conf:/etc/supervisor/program.d/messenger.conf:ro
+      - ${XO_ROOT_DIR}/${XO_PHP_ROOT}:/var/www/html/:rw
+    env_file:
+      - ${XO_ROOT_DIR}/.env
+      - ${XO_ROOT_DIR}/.env.local
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    healthcheck:
+      test: ["CMD", "supervisorctl", "-c", "/etc/supervisor/supervisord.conf", "status"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+networks:
+  default:
+    external: true
+    name: ${XO_PROJECT_NAME}
