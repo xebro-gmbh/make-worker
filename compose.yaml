@@ -3,8 +3,6 @@ services:
     build:
       context: ${WORKER_DIR_ABS}
       target: worker
-      args:
-        WORKER_IMAGE_NAME: ${XO_PROJECT_NAME}-php
     depends_on:
       php:
         condition: service_healthy
