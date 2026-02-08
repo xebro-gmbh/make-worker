@@ -4,7 +4,7 @@ services:
       context: ${WORKER_DIR_ABS}
       target: worker
       args:
-        WORKER_IMAGE_NAME: ${XO_PROJECT_NAME}-php
+        XO_PHP_IMAGE: ${XO_PHP_IMAGE}
     depends_on:
       php:
         condition: service_healthy
